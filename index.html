@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Evan Chekal">
+    <title>Bear Ninja Hunter</title>
+</head>
+<body>
+
+
+    <p id="demo"></p>
+
+    <script>
+        // Asking for player name
+        let playerName = prompt("Welcome to Bear Hunter Ninja! Enter a user to get started:")
+
+        // Greeting the player
+        alert(`Welcome to Bear Hunter Ninja, ${playerName}!`)
+
+        // Ask for player's choice and set computer's choice
+        let playerChoice = prompt("Choose: Bear, Ninja, or Hunter")
+        let computerChoice = "Bear";
+
+        // Storing the winner in this variable
+        let winner = "";
+
+        // Decide player's choice
+        switch (playerChoice) {
+
+            //Choose who the winner is
+            case "Bear": 
+                if (computerChoice === "Bear") {
+                    winner = "Tie";
+                } else if (computerChoice === "Ninja") {
+                    winner = "User";
+                } else {
+                    winner = "Computer";
+                }
+                break;
+
+            case "Ninja":
+                if (computerChoice === "Ninja") {
+                    winner = "Tie";
+                } else if (computerChoice === "Hunter") {
+                    winner = "User";
+                } else {
+                    winner = "Computer";
+                }
+                break;
+
+            case "Hunter":
+                if (computerChoice === "Hunter") {
+                    winner = "Tie"; 
+                } else if (computerChoice === "Bear") {
+                    winner = "User";
+                } else {
+                    winner = "Computer";
+                }
+                break;
+        }
+
+        // Game winner message
+        let gameResult  = 
+            `${playerName}, you picked ${playerChoice}!<br>` +
+            `The computer picked ${computerChoice}!<br>` +
+            `Winner: ${winner}`
+
+        // HTML output
+        document.getElementById("demo").innerHTML = gameResult;
+
+        // Output to console
+        console.log(`${playerName}, you picked ${playerChoice}!`);
+        console.log(`The computer picked ${computerChoice}!`);
+        console.log(`Winner: ${winner}`);
+    </script>
+
+
+</body>
+</html>
